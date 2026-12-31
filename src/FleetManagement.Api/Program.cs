@@ -35,6 +35,31 @@ var app = builder.Build();
 app.UseExceptionHandler(error => error.Run(context =>
     Results.Problem(statusCode: 503, title: "Service unavailable").ExecuteAsync(context)));
 
+app.Use(async (http, next) =>
+{
+    // Demo accounts are public. Reject network clients even on a wildcard binding.
+    var peer = http.Connection.RemoteIpAddress;
+    var host = http.Request.Host.Host;
+    if ((peer != null && !IPAddress.IsLoopback(peer)) ||
+        !(host.Equals("localhost", StringComparison.OrdinalIgnoreCase) || host is "127.0.0.1" or "[::1]"))
+    {
+        http.Response.StatusCode = 404;
+        return;
+    }
+    var headers = http.Response.Headers;
+    headers["X-Content-Type-Options"] = "nosniff";
+    headers["Referrer-Policy"] = "no-referrer";
+    headers["X-Frame-Options"] = "SAMEORIGIN";
+    headers.ContentSecurityPolicy = "default-src 'self'; base-uri 'none'; object-src 'none'; " +
+        "frame-ancestors 'self'; form-action 'self'; connect-src 'self' wss://" + http.Request.Host + ";";
+    if (!http.Request.IsHttps && !http.Request.Path.StartsWithSegments("/internal") &&
+        !http.Request.Path.StartsWithSegments("/hubs"))
+    {
+        http.Response.StatusCode = 400;
+        return;
+    }
+    await next();
+});
 app.UseStatusCodePages();
 app.UseStaticFiles();
 app.UseRouting();
@@ -50,11 +75,6 @@ app.Use(async (http, next) =>
     if (http.Request.Path.StartsWithSegments("/api"))
     {
         http.Response.Headers.CacheControl = "no-store";
-        if (!http.Request.IsHttps)
-        {
-            http.Response.StatusCode = 400;
-            return;
-        }
         if (string.IsNullOrWhiteSpace(connection))
         {
             http.Response.StatusCode = 503;

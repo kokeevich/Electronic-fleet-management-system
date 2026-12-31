@@ -30,9 +30,11 @@ jobs:
           node-version: '24'
       - name: Restore
         run: |
-          dotnet restore FleetManagement.sln
+          dotnet restore FleetManagement.sln -p:NuGetAuditMode=all -warnaserror:NU1903,NU1904
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           npm ci --prefix tests/browser --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm audit --prefix tests/browser --audit-level=high
       - name: Build WPF and API
         run: dotnet build FleetManagement.sln -c Release --no-restore
       - name: LocalDB migrations, tests and SignalR in Chromium

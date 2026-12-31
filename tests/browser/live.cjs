@@ -102,6 +102,13 @@ async function verify() {
       ? { executablePath: process.env.FLEET_CHROMIUM }
       : { channel: "chrome" },
   );
+  const preview = await browser.newPage({ ignoreHTTPSErrors: true });
+  const response = await preview.goto(base + "phone.html");
+  assert.match(response.headers()["content-security-policy"], /frame-ancestors 'self'/);
+  await preview.frameLocator("iframe").locator("[name=login]").waitFor();
+  await preview.selectOption("select", "360");
+  assert.equal(await preview.locator("iframe").evaluate(el => el.clientWidth), 360);
+  await preview.close();
   const d = await login("fleet_dispatcher", 1280);
   const a = await login("fleet_mechanic", 360);
   const b = await login("fleet_mechanic2", 768);

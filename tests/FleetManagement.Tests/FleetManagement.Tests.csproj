@@ -11,7 +11,9 @@
     <PackageReference Include="xunit" Version="2.9.2"/>
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" PrivateAssets="all"/>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.15"/>
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="9.0.15"/>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="9.0.15"/>
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5"/>
+    <PackageReference Include="SourceGear.sqlite3" Version="3.55.0"/>
   </ItemGroup>
   <!-- Проверяем тот же исходный код без зависимости от WindowsDesktop runtime. -->
   <ItemGroup>
