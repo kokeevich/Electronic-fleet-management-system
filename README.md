@@ -1,8 +1,13 @@
 # Электронная система управления автопарком
 
-Учебное приложение для Windows: C#, WPF, .NET 8, Entity Framework Core 9 и SQL Server.
-Финальная ветка: **main**. Она включает все предыдущие обновления:
-реестры, историю автомобиля, аудит, сброс паролей, отчёты и уведомления.
+[План развития](Plans-Web-API.md) · [Запуск локального API и проверки](docs/api/README.md)
+
+В решении FleetManagement.sln есть настольный клиент на .NET 8 и сервер на ASP.NET Core 10. Для сборки всего решения нужен SDK .NET 10. API поддерживает вход, проверку прав, чтение реестров, историю транспорта и уведомления. Реализованы [заявки на ремонт](docs/api/repairs.md) с назначением механика, историей и контролем одновременных изменений. Проверены 120 тестов клиента и 22 теста API и правил, включая 14 сценариев на SQL Server LocalDB. Адаптивный кабинет на Razor Pages доступен по адресу [localhost:7187](https://localhost:7187/) после [запуска сервера](docs/api/README.md). В боковом меню доступны [реестры, управление пользователями, аудит и отчёты CSV](docs/api/catalog.md). В разделе [«Сообщения»](docs/api/chat.md) доступны личные диалоги и обсуждения заявок на SignalR. В карточке заявки есть переход к её чату. На ПК доступен [мобильный просмотр](https://localhost:7187/phone.html).
+
+## Настольный клиент
+
+Приложение для Windows использует WPF, Entity Framework Core 9 и SQL Server. В него входят
+реестры, история автомобиля, аудит, сброс паролей, отчёты и уведомления.
 
 - [Итоговый план и статус](Plans.md)
 - [Проверка на Windows](docs/windows-final-check.md)
@@ -24,13 +29,13 @@
    .NET», .NET 8 SDK и SQL Server/SQL Server Express. Для управления БД используйте SSMS.
 2. Скачайте ветку main и распакуйте её в отдельную папку.
 3. Подготовьте базу по инструкции ниже.
-4. В папке проекта «Курсовой проект» скопируйте connection.example.txt как
+4. В папке проекта «FleetManagement.Desktop» скопируйте connection.example.txt как
    connection.txt и укажите свой SQL Server. При сборке и публикации файл
    автоматически копируется рядом с приложением. Если запускаете готовую программу,
    создайте connection.txt прямо рядом с её .exe. Пример для локального SQLEXPRESS:
 
    ~~~text
-   Server=localhost\SQLEXPRESS;Database=ozvs_kursach;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5;
+   Server=localhost\SQLEXPRESS;Database=FleetPortfolioDemo;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;Connect Timeout=5;
    ~~~
 
    localhost означает текущий компьютер, поэтому на разных ПК с одинаковым
@@ -45,13 +50,13 @@
    прежний %LOCALAPPDATA%\FleetManagement\connection.txt. Пустой источник пропускается.
    Каталог в LOCALAPPDATA больше не обязателен. Рабочий connection.txt исключён из Git.
    Пример без паролей хранится в репозитории.
-5. Откройте «Курсовой проект.sln», восстановите NuGet-пакеты, пересоберите и запустите.
+5. Откройте «FleetManagement.sln», восстановите NuGet-пакеты, пересоберите и запустите.
 
 Из PowerShell в корне проекта:
 
 ~~~powershell
-dotnet build "Курсовой проект.sln"
-dotnet run --project "Курсовой проект/Курсовой проект.csproj"
+dotnet build "FleetManagement.sln"
+dotnet run --project "FleetManagement.Desktop/FleetManagement.Desktop.csproj"
 ~~~
 
 ## Подготовка SQL Server
@@ -59,7 +64,7 @@ dotnet run --project "Курсовой проект/Курсовой проек�
 ### Существующая база
 
 Не запускайте database-schema.sql над существующей базой.
-В SSMS выберите ozvs_kursach и последовательно выполните:
+В SSMS выберите FleetPortfolioDemo и последовательно выполните:
 
 1. [audit-log.sql](docs/audit-log.sql) — таблица AuditLog.
 2. [notification-reads.sql](docs/notification-reads.sql) — таблица личных отметок NotificationReads.
@@ -72,12 +77,12 @@ dotnet run --project "Курсовой проект/Курсовой проек�
 ### Новая учебная база — установка одним файлом
 
 В колледже откройте [database-install.sql](docs/database-install.sql) в SSMS
-и выполните **целиком** на нужном SQL Server. Скрипт создаст ozvs_kursach,
+и выполните **целиком** на нужном SQL Server. Скрипт создаст FleetPortfolioDemo,
 все 12 таблиц (включая AuditLog и NotificationReads), индексы и расширенный набор
 вымышленных данных. Дополнительные SQL-скрипты после него выполнять не нужно.
 Нужны права создания базы и таблиц.
 
-Если ozvs_kursach уже содержит таблицы, установка остановится без их удаления.
+Если FleetPortfolioDemo уже содержит таблицы, установка остановится без их удаления.
 Повторный запуск не дополняет существующую базу. При ошибке схема и данные
 откатываются вместе; созданная пустая база может остаться. Для действующей базы
 используйте раздел выше, а не переустановку.
@@ -241,7 +246,7 @@ dotnet test tests/FleetManagement.Tests/FleetManagement.Tests.csproj
 публикацию с включённой средой выполнения (для 64-битной Windows):
 
 ~~~powershell
-dotnet publish "Курсовой проект/Курсовой проект.csproj" -c Release -r win-x64 --self-contained true -o artifacts/fleet
+dotnet publish "FleetManagement.Desktop/FleetManagement.Desktop.csproj" -c Release -r win-x64 --self-contained true -o artifacts/fleet
 ~~~
 
 Папку artifacts/fleet можно скопировать на флешку. SQL Server и база не включаются

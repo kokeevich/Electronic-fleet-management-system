@@ -1,4 +1,4 @@
-using Курсовой_проект.Configuration;
+using FleetManagement.Configuration;
 using Xunit;
 
 namespace FleetManagement.Tests;

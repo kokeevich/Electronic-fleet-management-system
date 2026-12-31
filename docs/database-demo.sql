@@ -1,6 +1,6 @@
 -- Только для учебной/тестовой БД. Существующие записи не перезаписываются.
 -- Выполняйте отдельно от database-schema.sql, если база уже создана.
-USE ozvs_kursach;
+USE FleetPortfolioDemo;
 GO
 SET XACT_ABORT ON;
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;

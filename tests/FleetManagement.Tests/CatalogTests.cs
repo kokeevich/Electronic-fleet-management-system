@@ -1,16 +1,16 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
-using Курсовой_проект.Models;
-using Курсовой_проект.Services;
-using Курсовой_проект.ViewModels;
+using FleetManagement.Models;
+using FleetManagement.Services;
+using FleetManagement.ViewModels;
 
 namespace FleetManagement.Tests;
 
 public class CatalogTests : IDisposable
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
-    private readonly DbContextOptions<OzvsKursachContext> options;
+    private readonly DbContextOptions<FleetDbContext> options;
     private readonly UserSession session = new();
     private readonly AccessService access;
     private readonly CatalogService service;
@@ -18,10 +18,10 @@ public class CatalogTests : IDisposable
     public CatalogTests()
     {
         connection.Open();
-        options = new DbContextOptionsBuilder<OzvsKursachContext>().UseSqlite(connection).Options;
+        options = new DbContextOptionsBuilder<FleetDbContext>().UseSqlite(connection).Options;
         access = new AccessService(session);
-        service = new CatalogService(access, session, () => new OzvsKursachContext(options));
-        using var db = new OzvsKursachContext(options);
+        service = new CatalogService(access, session, () => new FleetDbContext(options));
+        using var db = new FleetDbContext(options);
         db.Database.EnsureCreated();
         var role = new Role { Name = "Администратор" };
         var user = new User { UserId = 1, Role = role, FirstName = "Иван", LastName = "Тестов", Login = "test", Password = "NOT-FOR-DISPLAY" };
@@ -76,7 +76,7 @@ public class CatalogTests : IDisposable
         var document = Assert.Single(await service.ReadAsync(CatalogSection.Documents));
         Assert.Contains("А123БВ196", document.Subtitle);
         Assert.Contains("Водитель Олег", document.Subtitle);
-        using var db = new OzvsKursachContext(options);
+        using var db = new FleetDbContext(options);
         Assert.All(await db.Users.ToListAsync(), user => Assert.Equal("NOT-FOR-DISPLAY", user.Password));
         Assert.All(await db.Notifications.ToListAsync(), notification => Assert.False(notification.IsRead));
     }

@@ -1,16 +1,16 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
-using Курсовой_проект.Models;
-using Курсовой_проект.Services;
-using Курсовой_проект.ViewModels;
+using FleetManagement.Models;
+using FleetManagement.Services;
+using FleetManagement.ViewModels;
 
 namespace FleetManagement.Tests;
 
 public class CatalogEditTests : IDisposable
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
-    private readonly DbContextOptions<OzvsKursachContext> options;
+    private readonly DbContextOptions<FleetDbContext> options;
     private readonly UserSession session = new();
     private readonly CatalogEditService service;
     private readonly AccessService access;
@@ -23,10 +23,10 @@ public class CatalogEditTests : IDisposable
     public CatalogEditTests()
     {
         connection.Open();
-        options = new DbContextOptionsBuilder<OzvsKursachContext>().UseSqlite(connection).Options;
+        options = new DbContextOptionsBuilder<FleetDbContext>().UseSqlite(connection).Options;
         access = new AccessService(session);
-        service = new CatalogEditService(access, session, () => new OzvsKursachContext(options));
-        using var db = new OzvsKursachContext(options);
+        service = new CatalogEditService(access, session, () => new FleetDbContext(options));
+        using var db = new FleetDbContext(options);
         db.Database.EnsureCreated();
         db.Roles.AddRange(new Role { RoleId = 1, Name = "Администратор" },
             new Role { RoleId = 2, Name = "Диспетчер" }, new Role { RoleId = 3, Name = "Механик" },
@@ -69,7 +69,7 @@ public class CatalogEditTests : IDisposable
         values["Login"] = "new_weak_user";
         values["Password"] = values["PasswordConfirmation"] = weak;
         Assert.False((await service.SaveAsync(draft, values)).Success);
-        await using var db = new OzvsKursachContext(options);
+        await using var db = new FleetDbContext(options);
         Assert.Equal("HASH-MUST-NOT-CHANGE", (await db.Users.FindAsync(5))!.Password);
         Assert.False(await db.Users.AnyAsync(x => x.Login == "new_weak_user"));
         Assert.Empty(await db.AuditLogs.ToListAsync());
@@ -78,7 +78,7 @@ public class CatalogEditTests : IDisposable
     [Fact]
     public async Task NotificationsRespectRolesReadStateAndResolvedEvents()
     {
-        await using var db = new OzvsKursachContext(options);
+        await using var db = new FleetDbContext(options);
         var today = DateOnly.FromDateTime(DateTime.Today);
         var document = await db.Documents.FindAsync(30);
         document!.IssueDate = today.AddDays(-100); document.ExpiryDate = today.AddDays(5);
@@ -88,7 +88,7 @@ public class CatalogEditTests : IDisposable
         work!.WorkDate = today.AddDays(-10); work.NextMaintenanceDate = today.AddDays(20);
         work.NextMaintenanceMileage = 1500;
         await db.SaveChangesAsync();
-        var service = new NotificationService(access, session, () => new OzvsKursachContext(options));
+        var service = new NotificationService(access, session, () => new FleetDbContext(options));
         var all = await service.LoadAsync();
         Assert.Equal(4, all.Count);
         var insurance = all.Single(x => x.Category == "Страхование");
@@ -143,13 +143,13 @@ public class CatalogEditTests : IDisposable
     [Fact]
     public async Task VehicleHistoryContainsOnlySelectedCarAndRejectsRevokedSession()
     {
-        await using var db = new OzvsKursachContext(options);
+        await using var db = new FleetDbContext(options);
         db.Vehicles.Add(new Vehicle { VehicleId = 11, LicensePlate = "OTHER", Brand = "Kia", Model = "Rio",
             YearOfManufacture = 2020, Status = "В ремонте", VinNumber = "OTHER-VIN" });
         db.MaintenanceRepairs.Add(new MaintenanceRepair { VehicleId = 11, WorkDate = new(2026, 1, 1),
             WorkType = "OTHER-WORK", Cost = 9999, Mileage = 20 });
         await db.SaveChangesAsync();
-        var service = new VehicleHistoryService(access, session, () => new OzvsKursachContext(options));
+        var service = new VehicleHistoryService(access, session, () => new FleetDbContext(options));
         var history = await service.LoadAsync(10);
         Assert.Single(history.Assignments);
         Assert.Single(history.Documents);
@@ -172,14 +172,14 @@ public class CatalogEditTests : IDisposable
     [Fact]
     public async Task FleetReportUsesCurrentAssignmentsCountsVehiclesAndChecksActualRole()
     {
-        await using var db = new OzvsKursachContext(options);
+        await using var db = new FleetDbContext(options);
         var assignment = await db.VehicleAssignments.FindAsync(20);
         assignment!.StartDate = DateOnly.FromDateTime(DateTime.Today);
         assignment.EndDate = assignment.StartDate;
         db.Vehicles.Add(new Vehicle { VehicleId = 11, LicensePlate = "TEST-2", Brand = "Kia", Model = "Rio",
             YearOfManufacture = 2020, Mileage = 5000, Status = "В ремонте", VinNumber = "SECOND" });
         await db.SaveChangesAsync();
-        var reports = new FleetReportService(access, session, () => new OzvsKursachContext(options));
+        var reports = new FleetReportService(access, session, () => new FleetDbContext(options));
         var report = await reports.GenerateAsync();
         Assert.Equal(2, report.Rows.Count);
         Assert.Contains("Тестов Олег", report.Rows.Single(x => x.Plate != "TEST-2").Drivers);
@@ -206,7 +206,7 @@ public class CatalogEditTests : IDisposable
         const string password = "NewPassword!2026";
         Assert.False((await service.ResetPasswordAsync(5, password, "different")).Success);
         Assert.True((await service.ResetPasswordAsync(5, password, password)).Success);
-        await using var db = new OzvsKursachContext(options);
+        await using var db = new FleetDbContext(options);
         var user = await db.Users.FindAsync(5);
         Assert.True(PasswordHasher.Verify(password, user!.Password));
         var log = Assert.Single(await db.AuditLogs.ToListAsync());
@@ -237,7 +237,7 @@ public class CatalogEditTests : IDisposable
                     values["StartDate"] = "01.01.2028"; values["EndDate"] = ""; break;
                 case CatalogSection.Parts: values["ArticleNumber"] = "NEW-PART"; break;
                 case CatalogSection.WorkParts:
-                    await using (var db = new OzvsKursachContext(options))
+                    await using (var db = new FleetDbContext(options))
                     {
                         db.Parts.Add(new Part { PartId = 99, Name = "Новая", ArticleNumber = "P99", Cost = 10 });
                         await db.SaveChangesAsync();
@@ -252,18 +252,18 @@ public class CatalogEditTests : IDisposable
                     break;
             }
             Assert.True((await service.SaveAsync(draft, values)).Success, section.ToString());
-            var rows = await new CatalogService(access, session, () => new OzvsKursachContext(options)).ReadAsync(section);
+            var rows = await new CatalogService(access, session, () => new FleetDbContext(options)).ReadAsync(section);
             var newId = rows.Max(x => x.Id);
             Assert.True(newId > id);
             if (section == CatalogSection.Users)
             {
-                await using var db = new OzvsKursachContext(options);
+                await using var db = new FleetDbContext(options);
                 var user = await db.Users.FindAsync(newId);
                 Assert.True(PasswordHasher.Verify(values["Password"], user!.Password));
             }
             var created = await service.LoadAsync(section, newId);
             Assert.True((await service.DeleteAsync(created)).Success, section.ToString());
-            Assert.DoesNotContain(await new CatalogService(access, session, () => new OzvsKursachContext(options)).ReadAsync(section),
+            Assert.DoesNotContain(await new CatalogService(access, session, () => new FleetDbContext(options)).ReadAsync(section),
                 x => x.Id == newId);
         }
     }
@@ -295,7 +295,7 @@ public class CatalogEditTests : IDisposable
         var values = new Dictionary<string, string> { ["Name"] = "Фильтр", ["ArticleNumber"] = "M-NEW",
             ["Cost"] = "10", ["Quantity"] = "2", ["Category"] = "" };
         Assert.True((await service.SaveAsync(part, values)).Success);
-        await using (var db = new OzvsKursachContext(options))
+        await using (var db = new FleetDbContext(options))
         {
             var created = await db.Parts.SingleAsync(x => x.ArticleNumber == "M-NEW");
             Assert.True((await service.DeleteAsync(await service.LoadAsync(CatalogSection.Parts, created.PartId))).Success);
@@ -308,7 +308,7 @@ public class CatalogEditTests : IDisposable
     [Fact]
     public async Task EveryEnabledRegistryCanBeEditedAndPasswordsAndRoleNamesArePreserved()
     {
-        var catalog = new CatalogViewModel(new CatalogService(access, session, () => new OzvsKursachContext(options)), access, service);
+        var catalog = new CatalogViewModel(new CatalogService(access, session, () => new FleetDbContext(options)), access, service);
         await catalog.LoadAsync();
         catalog.SelectedRow = Assert.Single(catalog.Rows);
         Assert.True(catalog.CanEditRecord);
@@ -328,7 +328,7 @@ public class CatalogEditTests : IDisposable
             Assert.Equal(key == "Cost" ? "125.5" : value, data.Original[key]);
             Assert.DoesNotContain(data.Fields, x => x.Key == "Password");
         }
-        using var db = new OzvsKursachContext(options);
+        using var db = new FleetDbContext(options);
         Assert.All(await db.Users.ToListAsync(), x => Assert.Equal("HASH-MUST-NOT-CHANGE", x.Password));
         Assert.Equal("Наблюдатель", (await db.Roles.FindAsync(4))!.Name);
         Assert.Equal(10, (await db.Parts.FindAsync(50))!.Quantity); // состав работ не списывает склад автоматически
@@ -377,7 +377,7 @@ public class CatalogEditTests : IDisposable
         Assert.False((await Change(CatalogSection.Parts, 50, "Quantity", "-1")).Success);
         Assert.False((await Change(CatalogSection.WorkParts, 60, "Quantity", "0")).Success);
         Assert.False((await Change(CatalogSection.Users, 5, "Login", "test1")).Success);
-        using (var db = new OzvsKursachContext(options))
+        using (var db = new FleetDbContext(options))
         {
             db.VehicleAssignments.Add(new VehicleAssignment { VehicleId = 10, DriverId = 10,
                 StartDate = new(2026, 6, 2), EndDate = new(2026, 12, 1) });
@@ -397,7 +397,7 @@ public class CatalogEditTests : IDisposable
         Assert.True((await Change(CatalogSection.Parts, 50, "Name", "Новый фильтр")).Success);
         Assert.False((await service.SaveAsync(old, old.Original)).Success);
         Assert.False((await Change(CatalogSection.Users, 1, "RoleId", "4")).Success);
-        using (var db = new OzvsKursachContext(options))
+        using (var db = new FleetDbContext(options))
         {
             var admin = (await db.Users.FindAsync(1))!;
             admin.RoleId = 4;

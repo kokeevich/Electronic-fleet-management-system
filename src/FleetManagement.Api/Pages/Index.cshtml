@@ -1,0 +1,43 @@
+@page
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автопарк · Кабинет сотрудника</title>
+<link rel="stylesheet" href="/fleet.css">
+<script defer src="/fleet.js"></script>
+<link rel="stylesheet" href="/catalog.css">
+<script defer src="/catalog.js"></script>
+<link rel="stylesheet" href="/chat.css">
+<script defer src="/lib/signalr.min.js"></script>
+<script defer src="/chat.js"></script>
+<link rel="stylesheet" href="/inbox.css">
+<script defer src="/inbox.js"></script>
+</head>
+<body>
+<div id="connection" role="status" hidden>Нет связи. Проверьте подключение и повторите действие.</div>
+<section id="entry" hidden>
+    <div class="cover">
+        <div class="brand"><i></i>Автопарк</div>
+        <div class="intro"><small>СИСТЕМА УПРАВЛЕНИЯ</small><h1>Весь автопарк<br>на одном экране.</h1></div>
+        <img src="/route.svg" alt="">
+    </div>
+    <div class="access">
+        <form id="login">
+            <h2>Вход в кабинет</h2>
+            <p>Используйте учётную запись сотрудника</p>
+            <label>Логин<input required name="login" maxlength="100" autocomplete="username" placeholder="Введите логин"></label>
+            <label>Пароль<span class="password"><input required type="password" name="password" maxlength="1024" autocomplete="current-password" placeholder="Введите пароль"><button type="button" id="reveal">Показать</button></span></label>
+            <button class="primary">Войти <span>→</span></button>
+            <div role="alert" id="loginError"></div>
+        </form>
+    </div>
+</section>
+<div id="workspace" hidden>
+<header><div class="bar"><button id="toggle" aria-expanded="false" aria-controls="sections">Меню</button><a href="#home" class="brand"><i></i>Автопарк</a>
+<nav id="sections" aria-label="Разделы"></nav><div class="account"><div id="person"></div><button id="logout">Выйти</button></div></div></header>
+<main id="content" tabindex="-1"></main>
+</div>
+<div role="status" id="wait">Загрузка…</div>
+</body></html>

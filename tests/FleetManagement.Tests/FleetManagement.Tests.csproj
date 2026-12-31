@@ -18,9 +18,15 @@
     <None Include="../../docs/database-install.sql" Link="database-install.sql" CopyToOutputDirectory="PreserveNewest"/>
     <None Include="../../docs/database-demo.sql" Link="database-demo.sql" CopyToOutputDirectory="PreserveNewest"/>
     <Compile Include="../../tools/PasswordMigration/MigrationPlan.cs" Link="MigrationPlan.cs"/>
-    <Compile Include="../../Курсовой проект/Models/*.cs" Link="Models/%(Filename)%(Extension)"/>
-    <Compile Include="../../Курсовой проект/Services/*.cs" Link="Services/%(Filename)%(Extension)"/>
-    <Compile Include="../../Курсовой проект/Configuration/*.cs" Link="Configuration/%(Filename)%(Extension)"/>
-    <Compile Include="../../Курсовой проект/ViewModels/*.cs" Link="ViewModels/%(Filename)%(Extension)"/>
+    <Compile Include="../../FleetManagement.Desktop/Services/*.cs" Link="Services/%(Filename)%(Extension)"/>
+    <Compile Include="../../FleetManagement.Desktop/Configuration/*.cs" Link="Configuration/%(Filename)%(Extension)"/>
+    <Compile Include="../../FleetManagement.Desktop/ViewModels/*.cs" Link="ViewModels/%(Filename)%(Extension)"/>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/FleetManagement.Core/FleetManagement.Core.csproj" />
+    <Compile Include="../../src/FleetManagement.Data/FleetDbContext.cs" Link="Models/FleetDbContext.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Shared/*.cs" Link="Services/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

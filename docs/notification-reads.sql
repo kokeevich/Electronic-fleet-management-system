@@ -1,4 +1,4 @@
--- Выполнить в существующей базе ozvs_kursach перед запуском версии с уведомлениями.
+-- Выполнить в существующей базе FleetPortfolioDemo перед запуском версии с уведомлениями.
 -- Исходная таблица Notifications и её записи сохраняются.
 IF OBJECT_ID(N'dbo.NotificationReads', N'U') IS NULL
 BEGIN

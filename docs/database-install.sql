@@ -1,13 +1,13 @@
-﻿-- ЕДИНАЯ УСТАНОВКА УЧЕБНОГО АВТОПАРКА. Запустить целиком в SSMS.
--- Только новая или пустая ozvs_kursach. Существующие таблицы НЕ удаляются.
+-- ЕДИНАЯ УСТАНОВКА УЧЕБНОГО АВТОПАРКА. Запустить целиком в SSMS.
+-- Только новая или пустая FleetPortfolioDemo. Существующие таблицы НЕ удаляются.
 -- Повторный запуск при наличии таблиц остановится до изменений.
 -- Вымышленные данные; даты рассчитываются от даты сервера при установке.
 USE master;
 GO
-IF DB_ID(N'ozvs_kursach') IS NULL
-    EXEC(N'CREATE DATABASE [ozvs_kursach]');
+IF DB_ID(N'FleetPortfolioDemo') IS NULL
+    EXEC(N'CREATE DATABASE [FleetPortfolioDemo]');
 GO
-USE ozvs_kursach;
+USE FleetPortfolioDemo;
 GO
 SET XACT_ABORT ON;
 BEGIN TRY

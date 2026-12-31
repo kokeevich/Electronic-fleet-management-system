@@ -2,10 +2,10 @@
 -- After creating a fresh database, run database-demo.sql for hashed test accounts.
 -- Also apply audit-log.sql and notification-reads.sql to the selected database.
 -- For an existing database do not recreate the schema; see README.md.
-CREATE DATABASE ozvs_kursach;
+CREATE DATABASE FleetPortfolioDemo;
 GO
 
-USE ozvs_kursach;
+USE FleetPortfolioDemo;
 GO
 
 CREATE TABLE Roles (

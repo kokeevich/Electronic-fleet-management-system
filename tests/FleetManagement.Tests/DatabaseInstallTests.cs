@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 using Xunit;
-using Курсовой_проект.Services;
+using FleetManagement.Services;
 
 namespace FleetManagement.Tests;
 

@@ -1,7 +1,7 @@
 using Xunit;
-using Курсовой_проект.Models;
-using Курсовой_проект.Services;
-using Курсовой_проект.ViewModels;
+using FleetManagement.Models;
+using FleetManagement.Services;
+using FleetManagement.ViewModels;
 using FleetManagement.PasswordMigration;
 
 namespace FleetManagement.Tests;

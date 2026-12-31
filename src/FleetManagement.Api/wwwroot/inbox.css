@@ -1,0 +1,182 @@
+body.messaging #workspace header {
+  display: none;
+}
+body.messaging #workspace main {
+  margin: auto;
+  padding: 0 18px;
+  max-width: 1260px;
+}
+.inboxTitle,
+.dialogHead,
+.thread,
+.threadTabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.inboxTitle {
+  height: 70px;
+  justify-content: space-between;
+}
+.inboxTitle h1 {
+  font-size: 23px;
+}
+#inbox {
+  height: calc(100dvh - 90px);
+  display: grid;
+  grid-template-columns: minmax(270px, 32%) minmax(0, 1fr);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+#threads,
+#dialog,
+#dialog .chat {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+#threads {
+  padding: 16px;
+  border-right: 1px solid var(--line);
+}
+.threadTabs {
+  padding: 4px;
+  background: #eff4f1;
+  border-radius: 12px;
+  gap: 2px;
+}
+.threadTabs a {
+  flex: auto;
+  text-align: center;
+  padding: 9px 3px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.threadTabs .active {
+  background: #123d34;
+  color: white;
+}
+#findThread {
+  margin: 14px 0;
+}
+#threadRows {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.thread {
+  padding: 13px 10px;
+  color: #183932;
+  border-radius: 12px;
+}
+.thread:hover,
+.thread[aria-current] {
+  background: #e8f4eb;
+  text-decoration: none;
+}
+.thread small,
+.dialogHead small {
+  display: block;
+  font-weight: 400;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #c9ebda;
+  color: #155338;
+}
+.thread .counter {
+  margin-left: auto;
+}
+.choose {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: 20px;
+  gap: 10px;
+  background: #f9fbfa;
+}
+.dialogHead {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.dialogHead a {
+  flex: none;
+}
+.dialogHead a:first-child {
+  font-size: 24px;
+}
+.dialogHead div {
+  flex: 1;
+}
+#dialog .chat {
+  flex: 1;
+  margin: 0;
+  border: none;
+  padding: 14px 20px;
+}
+#dialog .head {
+  margin: 0 0 8px;
+  justify-content: flex-end;
+}
+#dialog .head h2 {
+  display: none;
+}
+#dialog #messages {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+}
+#dialog #sendChat {
+  flex-direction: row;
+  align-items: end;
+}
+#dialog #sendChat button {
+  height: 52px;
+}
+#dialog textarea {
+  height: 52px;
+}
+@media (max-width: 700px) {
+  body.messaging #workspace main {
+    padding: 0;
+  }
+  #inbox {
+    height: calc(100dvh - 54px);
+    border: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .inboxTitle {
+    height: 54px;
+    padding: 0 15px;
+  }
+  .inboxTitle h1 {
+    font-size: 18px;
+  }
+  .inboxTitle small,
+  .choose,
+  #inbox.opened #threads {
+    display: none;
+  }
+  #threads,
+  #dialog {
+    flex: 1;
+  }
+  #dialog .chat,
+  .dialogHead {
+    padding: 10px 12px;
+  }
+  #dialog #sendChat button {
+    padding: 8px;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,194 @@
+#workspace {
+  --rail: 236px;
+}
+#workspace header {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail);
+  overflow-y: auto;
+  z-index: 5;
+}
+#workspace .bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 24px 16px;
+  min-height: 100%;
+}
+#workspace .brand {
+  padding-left: 8px;
+}
+#workspace nav {
+  display: block;
+  order: 0;
+  padding: 0;
+}
+#workspace nav small {
+  display: block;
+  color: #a6c8bd;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin: 17px 12px 5px;
+}
+#workspace nav a {
+  display: block;
+  padding: 9px 12px;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+#workspace nav [aria-current] {
+  background: #c1f56b;
+  color: #133930;
+}
+#workspace .account {
+  margin: auto 0 0;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #426258;
+  padding: 16px 6px 0;
+  overflow-wrap: anywhere;
+}
+#workspace main {
+  margin-left: var(--rail);
+  padding: 30px clamp(18px, 3vw, 54px) 60px;
+  max-width: 1450px;
+}
+#toggle {
+  display: none;
+}
+.record p {
+  font-size: 14px;
+  white-space: pre-line;
+  margin-top: 5px;
+}
+.record small {
+  font-size: 14px;
+}
+.record summary {
+  color: var(--green);
+  cursor: pointer;
+  margin-top: 8px;
+  font-weight: 600;
+}
+.record .btn,
+.record button {
+  font-size: 14px;
+  padding: 8px 12px;
+}
+.record > div:first-child {
+  min-width: min(100%, 240px);
+}
+.record .tag {
+  max-width: 100%;
+}
+#edit .danger {
+  margin-left: auto;
+}
+#connection:not([hidden]) {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+#wait {
+  z-index: 10;
+}
+@media (max-width: 1120px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 940px) {
+  #workspace header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    max-height: 90dvh;
+  }
+  #workspace .bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 12px 15px;
+    gap: 8px;
+    min-height: auto;
+  }
+  #workspace .brand {
+    font-size: 18px;
+    padding: 0;
+  }
+  #workspace .brand i {
+    width: 30px;
+    height: 30px;
+  }
+  #workspace .account {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  #workspace #person {
+    display: none;
+  }
+  #toggle {
+    display: flex;
+    padding: 7px 10px;
+    background: transparent;
+    color: white;
+    border-color: #58736e;
+  }
+  #workspace nav {
+    display: none;
+    grid-column: 1/-1;
+    grid-row: 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  #workspace nav.open {
+    display: grid;
+  }
+  #workspace nav a {
+    padding: 10px 8px;
+    font-size: 14px;
+  }
+  #workspace main {
+    margin: 0;
+    padding: 20px 14px 40px;
+    scroll-margin-top: 78px;
+  }
+  #workspace #logout {
+    padding: 8px;
+  }
+  .record > div:first-child {
+    flex-basis: 100%;
+  }
+  #error {
+    scroll-margin: 88px;
+  }
+}
+@media (max-width: 500px) {
+  #workspace .brand i {
+    display: none;
+  }
+  #workspace .brand {
+    justify-self: center;
+  }
+  #edit .danger {
+    margin-left: 0;
+  }
+  .actions > * {
+    flex: auto;
+  }
+  .filters > * {
+    min-width: 0;
+  }
+  #workspace nav small {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    margin-left: 8px;
+  }
+}

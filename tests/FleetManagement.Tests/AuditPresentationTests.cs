@@ -1,6 +1,6 @@
 using Xunit;
-using Курсовой_проект.Models;
-using Курсовой_проект.Services;
+using FleetManagement.Models;
+using FleetManagement.Services;
 
 namespace FleetManagement.Tests;
 

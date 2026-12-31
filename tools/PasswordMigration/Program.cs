@@ -1,7 +1,7 @@
 using System.Data;
 using Microsoft.EntityFrameworkCore;
 using FleetManagement.PasswordMigration;
-using Курсовой_проект.Services;
+using FleetManagement.Services;
 
 if (args.Length != 1 || args[0] is not ("--check" or "--confirm"))
 {

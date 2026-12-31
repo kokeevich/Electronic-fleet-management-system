@@ -1,29 +1,29 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
-using Курсовой_проект.Models;
-using Курсовой_проект.Services;
-using Курсовой_проект.ViewModels;
+using FleetManagement.Models;
+using FleetManagement.Services;
+using FleetManagement.ViewModels;
 
 namespace FleetManagement.Tests;
 
 public class VehicleTests : IDisposable
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
-    private readonly DbContextOptions<OzvsKursachContext> options;
+    private readonly DbContextOptions<FleetDbContext> options;
     private readonly VehicleStore store;
 
     public VehicleTests()
     {
         connection.Open();
-        options = new DbContextOptionsBuilder<OzvsKursachContext>().UseSqlite(connection).Options;
+        options = new DbContextOptionsBuilder<FleetDbContext>().UseSqlite(connection).Options;
         using var database = CreateContext();
         // Только изолированная тестовая SQLite в памяти; приложение этого не делает.
         database.Database.EnsureCreated();
         store = new VehicleStore(CreateContext);
     }
 
-    private OzvsKursachContext CreateContext() => new(options);
+    private FleetDbContext CreateContext() => new(options);
     public void Dispose() => connection.Dispose();
     private static VehicleData Valid() => new(0, "А123БВ196", "Kia", "Rio", 2021, 1000, "В эксплуатации", "TEST-VIN-1");
     private async Task<VehicleData> CreateAsync()

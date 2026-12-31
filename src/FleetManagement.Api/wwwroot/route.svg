@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+<defs>
+<pattern id="blocks" width="138" height="106" patternUnits="userSpaceOnUse" patternTransform="rotate(-27)">
+<rect width="138" height="106" fill="#153d38"/>
+<path d="M3 3H135V103H3ZM3 40H135M47 40V103M102 40V103M76 3V40" stroke="#214b43" stroke-width="5" fill="none"/>
+<path d="M0 0H138V106" fill="none" stroke="#386157" stroke-width="5"/>
+</pattern>
+<path id="route" d="M98 326l126-64q10-5 15 5l32 62q5 10 15 5l151-77q10-5 5-15l-41-81q-5-10 5-15L574 60"/>
+</defs>
+<rect width="760" height="470" fill="url(#blocks)"/>
+<path d="M-60 145Q100 43 219 153T498 342T842 304" fill="none" stroke="#0a2829" stroke-width="64"/>
+<path d="M-10 30L210 460M180-30L450 510M460-20L730 510M-20 386L780-22M80 490L800 122" stroke="#466e60" stroke-width="10"/>
+<use href="#route" fill="none" stroke="#0d312b" stroke-width="15"/>
+<use href="#route" fill="none" stroke="#c1f56b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="98" cy="326" r="11" fill="#12332f" stroke="#c1f56b" stroke-width="5"/>
+<circle cx="574" cy="60" r="33" fill="#bcf26a" opacity=".2"/>
+<circle cx="574" cy="60" r="13" fill="#bcf26a" stroke="white" stroke-width="4"/>
+<g transform="translate(331 311) rotate(-27)">
+<rect x="-36" y="-17" width="72" height="36" rx="13" fill="#0b2826" opacity=".55"/>
+<rect x="-33" y="-18" width="66" height="32" rx="11" fill="white"/>
+<path d="M8-15L18-12V8L8 11ZM-17-14L-24-11V7L-17 10ZM-14-16H6L2-13H-11ZM-14 12H6L2 9H-11Z" fill="#153b39"/>
+<path d="M-31-10V-5M-31 2V7" stroke="#ee694d" stroke-width="3"/>
+</g></svg>

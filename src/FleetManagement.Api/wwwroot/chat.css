@@ -1,0 +1,89 @@
+.requestState {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.counter {
+  border-radius: 18px;
+  background: #04684e;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 24px;
+  text-align: center;
+  padding: 3px 7px;
+}
+#card > div {
+  min-width: 0;
+}
+#messages {
+  max-height: 360px;
+  min-height: 110px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  padding: 6px 4px;
+  scrollbar-width: thin;
+}
+#liveState {
+  color: #17664e;
+}
+.bubble {
+  width: fit-content;
+  max-width: 89%;
+  border-radius: 15px 15px 15px 3px;
+  background: #eff3f2;
+  padding: 10px 14px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.bubble small {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+.bubble.mine {
+  margin-left: auto;
+  background: #ddf4e6;
+  border-radius: 15px 15px 3px 15px;
+}
+#sendChat {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  align-items: end;
+  gap: 9px;
+  margin-top: 12px;
+}
+#sendChat textarea {
+  margin: 0;
+  resize: vertical;
+  min-height: 52px;
+  max-height: 180px;
+  font-size: 16px;
+}
+#chatInfo {
+  display: block;
+  margin-top: 5px;
+}
+#earlier,
+#unread {
+  width: 100%;
+  font-size: 14px;
+  padding: 7px;
+  color: var(--green);
+}
+@media (max-width: 620px) {
+  #sendChat {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bubble {
+    max-width: 96%;
+  }
+  #messages {
+    max-height: 40dvh;
+  }
+}
