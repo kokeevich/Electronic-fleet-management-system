@@ -13,3 +13,7 @@ artifacts/
 
 # Local database connection (may contain credentials)
 connection.txt
+
+tests/browser/node_modules/
+*.bak
+*.trx

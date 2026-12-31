@@ -1,8 +1,10 @@
 # Электронная система управления автопарком
 
+[![Fleet CI](https://github.com/kokeevich/Electronic-fleet-management-system/actions/workflows/fleet.yml/badge.svg?branch=feature%2Ffleet-api)](https://github.com/kokeevich/Electronic-fleet-management-system/actions/workflows/fleet.yml?query=branch%3Afeature%2Ffleet-api)
+
 [План развития](Plans-Web-API.md) · [Запуск локального API и проверки](docs/api/README.md)
 
-В решении FleetManagement.sln есть настольный клиент на .NET 8 и сервер на ASP.NET Core 10. Для сборки всего решения нужен SDK .NET 10. API поддерживает вход, проверку прав, чтение реестров, историю транспорта и уведомления. Реализованы [заявки на ремонт](docs/api/repairs.md) с назначением механика, историей и контролем одновременных изменений. Проверены 120 тестов клиента и 22 теста API и правил, включая 14 сценариев на SQL Server LocalDB. Адаптивный кабинет на Razor Pages доступен по адресу [localhost:7187](https://localhost:7187/) после [запуска сервера](docs/api/README.md). В боковом меню доступны [реестры, управление пользователями, аудит и отчёты CSV](docs/api/catalog.md). В разделе [«Сообщения»](docs/api/chat.md) доступны личные диалоги и обсуждения заявок на SignalR. В карточке заявки есть переход к её чату. На ПК доступен [мобильный просмотр](https://localhost:7187/phone.html).
+В решении FleetManagement.sln есть настольный клиент на .NET 8 и сервер на ASP.NET Core 10. Для сборки всего решения нужен SDK .NET 10. API поддерживает вход, проверку прав, чтение реестров, историю транспорта и уведомления. Реализованы [заявки на ремонт](docs/api/repairs.md) с назначением механика, историей и контролем одновременных изменений. Локально прошли 120 тестов клиента и 34 теста API и правил, включая 16 сценариев SQL Server LocalDB. Отдельно проверены три браузерные сессии и перезапуск сервера. [Запуск тестов и отчёты CI](docs/ci.md). Адаптивный кабинет на Razor Pages доступен по адресу [localhost:7187](https://localhost:7187/) после [запуска сервера](docs/api/README.md). В боковом меню доступны [реестры, управление пользователями, аудит и отчёты CSV](docs/api/catalog.md). В разделе [«Сообщения»](docs/api/chat.md) доступны личные диалоги и обсуждения заявок на SignalR. В карточке заявки есть переход к её чату. На ПК доступен [мобильный просмотр](https://localhost:7187/phone.html).
 
 ## Настольный клиент
 

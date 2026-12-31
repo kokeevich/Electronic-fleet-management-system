@@ -20,7 +20,17 @@ public sealed class SqlFactAttribute : FactAttribute
 
 public sealed partial class WebTests : IDisposable
 {
-    private const string Connection = @"Server=(localdb)\FleetPortfolio;Database=FleetP1Tests;Integrated Security=True;TrustServerCertificate=True";
+    private static readonly string Connection = TestConnection();
+
+    private static string TestConnection()
+    {
+        var name = Environment.GetEnvironmentVariable("FLEET_CI_DATABASE");
+        if (string.IsNullOrEmpty(name))
+            return @"Server=(localdb)\FleetPortfolio;Database=FleetP1Tests;Integrated Security=True;TrustServerCertificate=True";
+        if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"\AFleetCi_[0-9a-f]{32}\z"))
+            throw new InvalidOperationException("Invalid CI database");
+        return $@"Server=(localdb)\FleetChecks;Database={name};Integrated Security=True;TrustServerCertificate=True";
+    }
     private readonly WebApplicationFactory<Program> factory = new WebApplicationFactory<Program>()
         .WithWebHostBuilder(b => b.UseSetting("ConnectionStrings:Fleet", Connection));
     private readonly string login = "test-" + Guid.NewGuid().ToString("N");

@@ -1,0 +1,47 @@
+name: Fleet CI
+on:
+  push:
+    branches: [main, feature/fleet-api]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Restore
+        run: |
+          dotnet restore FleetManagement.sln
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm ci --prefix tests/browser --ignore-scripts --no-audit --no-fund
+      - name: Build WPF and API
+        run: dotnet build FleetManagement.sln -c Release --no-restore
+      - name: LocalDB migrations, tests and SignalR in Chromium
+        run: ./tools/ci/Test-Fleet.ps1 -Browser
+      - name: Publish test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fleet-test-results
+          path: artifacts/results/**/*.trx
+          retention-days: 7
+          if-no-files-found: warn

@@ -109,15 +109,12 @@ internal static class Repairs
     {
         var title = input.Title?.Trim();
         var description = input.Description?.Trim();
-        if (input.VehicleId <= 0 || input.AssignedMechanicUserId <= 0 ||
-            string.IsNullOrEmpty(title) || title.Length > 160 || title.Any(char.IsControl) ||
-            string.IsNullOrEmpty(description) || description.Length > 4000 ||
-            input.Priority is not ("Low" or "Normal" or "High" or "Urgent"))
+        if (!RepairRules.ValidInput(input.VehicleId, input.AssignedMechanicUserId, title, description, input.Priority))
             return Results.BadRequest();
         var actor = session.Current!.UserId;
         var now = DateTimeOffset.UtcNow;
         var row = new RepairRequest { VehicleId = input.VehicleId, CreatedByUserId = actor,
-            Title = title, Description = description, Priority = input.Priority, CreatedAtUtc = now };
+            Title = title!, Description = description!, Priority = input.Priority!, CreatedAtUtc = now };
         row.RecordStatus("New", actor, now);
         if (input.AssignedMechanicUserId is int mechanic) row.Assign(mechanic, actor, now);
         db.RepairRequests.Add(row);
@@ -145,8 +142,7 @@ internal static class Repairs
         var row = await Visible(db, session).SingleOrDefaultAsync(r => r.RequestId == id, ct);
         if (row == null) return Results.NotFound();
         var actor = session.Current!;
-        if ((actor.Role == Dispatcher && (input.Status != "Cancelled" || row.Status != "New")) ||
-            (actor.Role == Mechanic && input.Status == "Cancelled")) return Results.Forbid();
+        if (!RepairRules.CanChange(actor.Role, row.Status, input.Status!)) return Results.Forbid();
         if (!row.Version.SequenceEqual(input.Version)) return Stale();
         if (!RepairRules.Allows(row.Status, input.Status!, row.AssignedMechanicUserId.HasValue))
             return Conflict("Недопустимый переход статуса.");

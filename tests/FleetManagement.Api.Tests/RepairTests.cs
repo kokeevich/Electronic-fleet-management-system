@@ -51,6 +51,7 @@ public sealed partial class WebTests
                 DELETE RepairRequestStatusHistory WHERE RequestId IN (SELECT id FROM @ids);
                 DELETE RepairRequestAssignments WHERE RequestId IN (SELECT id FROM @ids);
                 DELETE RepairRequests WHERE RequestId IN (SELECT id FROM @ids);
+                DELETE DirectMessages WHERE SenderUserId IN (SELECT UserId FROM Users WHERE Login LIKE @login+'-%');
                 DELETE Users WHERE Login LIKE @login+'-%';");
         }
     }
